@@ -1,52 +1,211 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cổng Học Liệu StudyHub</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyHub — Trang chủ & Bảng tin Thảo luận</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
-    <!-- Phần đầu trang & Thanh điều hướng -->
-    <header id="dau_trang">
-        <div class="khung_giua hang_ngang">
-            <a href="index.html" id="logo">StudyHub</a>
-            
-            <nav id="menu_chinh">
-                <a href="index.html">Thảo luận</a>
-                <a href="resources.html">Tài nguyên</a>
-                <a href="profile.html" class="quyen_tv an">Cá nhân</a>
-                <a href="admin.html" class="quyen_mod an">Kiểm duyệt</a>
+<body data-page="home">
+  <header class="site-header" id="siteHeader"></header>
 
-                <!-- Nhóm nút tài khoản (Khách thăm) -->
-                <a href="dangnhap.html" class="nut nut_chinh quyen_khach">Đăng nhập</a>
-                <a href="dangki.html" class="nut nut_chinh quyen_khach">Đăng ký</a>
-                <!-- Nhóm nút tài khoản (Đã đăng nhập) -->
-                <span id="ten_nd" class="quyen_tv an"></span>
-                <button type="button" id="btn_dx" class="nut nut_phu quyen_tv an">Đăng xuất</button>
-            </nav>
+  <main class="main-wrapper">
+    <!-- Hero Banner phong cách Coursera -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="hero-eyebrow" id="heroRoleBadge">CỘNG ĐỒNG HỌC TẬP SỐ • LẬP TRÌNH MẠNG</span>
+          <h1>Học hỏi không giới hạn, chia sẻ tri thức cùng nhau</h1>
+          <p class="hero-desc">
+            Đặt câu hỏi kỹ thuật, trao đổi lời giải bài tập, chia sẻ tài liệu học tập chất lượng và kết nối cùng bạn học trên một nền tảng gọn gàng, trực quan.
+          </p>
+          <div class="hero-cta" id="heroCtaArea"></div>
+          <div class="hero-stats-inline" id="heroStatsInline"></div>
         </div>
-    </header>
 
-    <!-- Phần nội dung chính của từng trang -->
-    <main id="noi_dung_chinh" class="khung_giua">
-        <section class="the_khoi">
-            <h1><strong>Cộng đồng Chia sẻ Học liệu & Thảo luận StudyHub</strong></h1>
-            <p>Hãy đăng nhập để có thêm nhiều tiện ích hơn!</p>
-            <div style="margin-top: 12px;">
-                <a href="chitiet_bv.html" class="nut nut_chinh">Xem trang Chi tiết bài viết & Thảo luận</a>
-            </div>
-        </section>
-    </main>
-
-    <!-- Phần chân trang -->
-    <footer id="chan_trang">
-        <div class="khung_giua hang_ngang">
-            <p>Hệ thống Chia sẻ Học liệu &amp; Thảo luận</p>
-            
+        <div class="hero-visual">
+          <figure class="hero-figure">
+            <img
+              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"
+              alt="Sinh viên cùng thảo luận và chia sẻ tài liệu học tập"
+            />
+            <figcaption>Không gian trao đổi bài tập & tài liệu môn Lập trình mạng</figcaption>
+          </figure>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <script src="js/navbar.js"></script>
+    <!-- Chủ đề trọng tâm -->
+    <section class="category-strip">
+      <div class="container">
+        <div class="strip-header">
+          <h2>Chủ đề học tập trọng tâm</h2>
+          <a href="resources.html" class="btn btn-ghost btn-sm">Xem kho tài nguyên →</a>
+        </div>
+        <div class="category-pills" id="homeTopicPills"></div>
+      </div>
+    </section>
+
+    <!-- Tài liệu nổi bật tóm tắt (4 thẻ kiểu Coursera) -->
+    <section class="home-section home-section-alt">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h2>📚 Tài liệu nổi bật</h2>
+            <p class="subtitle">Giáo trình, slide bài giảng và mã nguồn mẫu được đánh giá hữu ích nhất.</p>
+          </div>
+          <a href="resources.html" class="btn btn-outline btn-sm">Xem tất cả tài liệu →</a>
+        </div>
+        <div class="coursera-grid" id="homeFeaturedResources"></div>
+      </div>
+    </section>
+
+    <!-- Bảng tin Thảo luận (Phần B - Lọc Public / Friends / Only Me) -->
+    <section class="home-section" id="discussionsSection">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h2>💬 Bảng tin Thảo luận</h2>
+            <p class="subtitle">Lọc bài thảo luận theo chủ đề, mức độ quan tâm và phạm vi hiển thị (Public / Friends / Only Me).</p>
+          </div>
+          <button type="button" id="btnOpenCreatePost" class="btn btn-primary">+ Tạo bài thảo luận</button>
+        </div>
+
+        <div class="toolbar card">
+          <div class="filter-group">
+            <label for="postTopicSelect">Chủ đề:</label>
+            <select id="postTopicSelect">
+              <option value="all">Tất cả chủ đề</option>
+              <option value="HTML & Form">HTML & Form</option>
+              <option value="CSS & Responsive">CSS & Responsive</option>
+              <option value="JavaScript & DOM">JavaScript & DOM</option>
+              <option value="LocalStorage & API">LocalStorage & API</option>
+              <option value="Hỏi đáp Đồ án">Hỏi đáp Đồ án</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="postSortSelect">Sắp xếp:</label>
+            <select id="postSortSelect">
+              <option value="newest">Mới nhất</option>
+              <option value="popular">Được quan tâm nhất</option>
+              <option value="helpful">Hữu ích nhất (Like cao)</option>
+              <option value="discussed">Nhiều bình luận nhất</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="postScopeFilter">Phạm vi:</label>
+            <select id="postScopeFilter">
+              <option value="all">Tất cả có thể xem</option>
+              <option value="public">🌐 Public</option>
+              <option value="friends">👥 Friends</option>
+              <option value="only_me">🔒 Only Me</option>
+            </select>
+          </div>
+          <button type="button" id="btnClearFilters" class="btn btn-ghost btn-sm">Đặt lại</button>
+        </div>
+
+        <div id="postsContainer" class="stack-list"></div>
+      </div>
+    </section>
+
+    <!-- Giới thiệu 3 tác nhân & Video HTML5 -->
+    <section class="home-section home-section-alt">
+      <div class="container roles-showcase-grid">
+        <div class="roles-info">
+          <h2>Phân chia 3 tác nhân rõ ràng</h2>
+          <p class="subtitle">Bám sát yêu cầu kiến trúc sản phẩm cuối kỳ môn Lập trình mạng.</p>
+          <ol class="role-steps-list">
+            <li><strong>Khách thăm (Guest):</strong> Khám phá trang chủ, tìm kiếm và đọc bài thảo luận / tài liệu ở chế độ <em>Public</em>.</li>
+            <li><strong>Người đăng bài (User):</strong> Đăng/sửa bài thảo luận, tùy chỉnh phạm vi (<em>Public / Friends / Only Me</em>), bình luận kèm ảnh/video, kết bạn, lưu tài liệu & thống kê cá nhân.</li>
+            <li><strong>Người kiểm duyệt (Mod):</strong> Truy cập trang Kiểm duyệt riêng (<code>admin.html</code>) để duyệt bài, yêu cầu sửa, loại bỏ nội dung và xử lý báo cáo vi phạm.</li>
+          </ol>
+          <div class="action-group" style="margin-top:16px;">
+            <button type="button" id="btnResetDemoData" class="btn btn-outline btn-sm">🔄 Khôi phục dữ liệu mẫu</button>
+          </div>
+        </div>
+
+        <div class="roles-media card">
+          <h3 class="card-title">🎥 Video minh họa HTML5</h3>
+          <figure class="media-figure">
+            <video controls preload="metadata" class="sidebar-video" poster="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=70">
+              <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4" />
+              Trình duyệt không hỗ trợ thẻ video HTML5.
+            </video>
+            <figcaption>Học liệu minh họa hỗ trợ nhúng video trực tiếp bằng thẻ <code>&lt;video&gt;</code>.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Tạo bài thảo luận mới -->
+  <div id="postModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
+    <div class="modal-backdrop" id="postModalBackdrop"></div>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h2 id="postModalTitle">Tạo bài thảo luận mới</h2>
+        <button type="button" class="btn-icon" id="postModalClose" aria-label="Đóng">✕</button>
+      </div>
+      <form id="postForm" class="modal-body stack-form">
+        <div class="form-group">
+          <label for="postTitle">Tiêu đề bài thảo luận *</label>
+          <input type="text" id="postTitle" required placeholder="VD: Làm sao phân biệt Flexbox và CSS Grid?" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="postTopic">Chủ đề *</label>
+            <select id="postTopic" required>
+              <option value="HTML & Form">HTML & Form</option>
+              <option value="CSS & Responsive">CSS & Responsive</option>
+              <option value="JavaScript & DOM">JavaScript & DOM</option>
+              <option value="LocalStorage & API">LocalStorage & API</option>
+              <option value="Hỏi đáp Đồ án">Hỏi đáp Đồ án</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="postScope">Phạm vi hiển thị *</label>
+            <select id="postScope" required>
+              <option value="public">🌐 Public (Mọi người)</option>
+              <option value="friends">👥 Friends (Chỉ bạn bè)</option>
+              <option value="only_me">🔒 Only Me (Chỉ mình tôi)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="postContent">Nội dung chi tiết *</label>
+          <textarea id="postContent" rows="5" required placeholder="Mô tả câu hỏi, đoạn code hoặc lời giải của bạn..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="postMediaType">Đính kèm Media (Tùy chọn)</label>
+            <select id="postMediaType">
+              <option value="none">Không đính kèm</option>
+              <option value="image">Hình ảnh (URL)</option>
+              <option value="video">Video MP4 / YouTube (URL)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="postMediaUrl">Liên kết ảnh / video</label>
+            <input type="url" id="postMediaUrl" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="postModalCancel">Hủy</button>
+          <button type="submit" class="btn btn-primary">Đăng bài thảo luận</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>StudyHub</strong> — Nền tảng Thảo luận & Chia sẻ Tài nguyên Học tập.</div>
+      <div>Hỗ trợ Khách thăm • Người đăng bài • Người kiểm duyệt.</div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/posts.js"></script>
 </body>
 </html>
